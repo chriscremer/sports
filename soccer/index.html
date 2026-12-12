@@ -2,60 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Soccer</title>
-<link rel="icon" type="image/svg+xml" href="../assets/soccer.svg">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(ellipse at top, #182326 0, #0c1013 65%);
-      color: #edf2f3;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    main { max-width: 860px; margin: 0 auto; padding: 100px 24px; }
-    h1 { margin: 0 0 48px; font-size: clamp(40px, 8vw, 64px); letter-spacing: -.05em; line-height: 1.1; }
-    h2 { margin: 0 0 16px; font-size: 20px; letter-spacing: -.02em; }
-    nav { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    a {
-      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px;
-      min-height: 132px; padding: 28px;
-      color: inherit; text-decoration: none;
-      background: #151c21; border: 1px solid #2a343b; border-radius: 16px;
-      transition: background .18s, border-color .18s, transform .18s;
-    }
-    a:hover { background: #1c292c; border-color: #87c9ad; transform: translateY(-3px); }
-    a:focus-visible { outline: 3px solid #87c9ad; outline-offset: 4px; }
-    .sport-image { grid-column: 1 / -1; width: 100%; height: 150px; padding: 10px; background: #10171b; border-radius: 10px; object-fit: contain; }
-    .name { display: block; font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
-    .dream-team { color: #f48fbe; }
-    .date { display: block; margin-bottom: 10px; color: #a9b7bf; font-size: 14px; }
-    .arrow { color: #87c9ad; font-size: 25px; }
-    .channels { margin-top: 48px; }
-    .channels a { min-height: 84px; }
-    @media (max-width: 560px) {
-      main { padding: 56px 20px; }
-      h1 { margin-bottom: 32px; }
-      nav { grid-template-columns: 1fr; }
-      a { min-height: 110px; padding: 24px; }
-    }
-    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/soccer.svg">
+  <link rel="stylesheet" href="soccer.css">
 </head>
 <body>
   <main>
+    <a class="back" href="../index.html">← Sports</a>
     <h1>Soccer</h1>
-    <h2>Player Timelines</h2>
-    <nav aria-label="Soccer games">
-      <a href="CTS_NOV17_Dream_Team_Vs_Lets_Get_Messi/index.html"><span><span class="date">11/17/2026</span><span class="name"><span class="dream-team">Dream Team</span> vs Let’s Get Messi</span></span><span class="arrow" aria-hidden="true">→</span></a>
-      <a href="CTS_NOV10_Dream_Team_Vs_Ballers_FC/index.html"><span><span class="date">11/10/2026</span><span class="name"><span class="dream-team">Dream Team</span> vs Ballers FC</span></span><span class="arrow" aria-hidden="true">→</span></a>
-      <a href="CTS_NOV03_Dream_Team_Vs_Lets_Get_Messi/index.html"><span><span class="date">11/03/2026</span><span class="name"><span class="dream-team">Dream Team</span> vs Let’s Get Messi</span></span><span class="arrow" aria-hidden="true">→</span></a>
-      <a href="CTS_SEP29_Mo_Salah_Mo_Problems_Vs_Dream_Team/index.html"><span><span class="date">09/29/2026</span><span class="name">Mo Salah Mo Problems vs <span class="dream-team">Dream Team</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
-      <a href="CTS_SEP22_Dream_Team_Vs_Ballers_FC/index.html"><span><span class="date">09/22/2026</span><span class="name"><span class="dream-team">Dream Team</span> vs Ballers FC</span></span><span class="arrow" aria-hidden="true">→</span></a>
-      <a href="CTS_SEP15_Dream_Team_Vs_Two_bit_Tuesday_Terriers/index.html"><span><span class="date">09/15/2026</span><span class="name"><span class="dream-team">Dream Team</span> vs Two bit Tuesday Terriers</span></span><span class="arrow" aria-hidden="true">→</span></a>
-      <a href="CTS_SEP08_Barney_%26_Friends_Vs_Dream_Team/index.html"><span><span class="date">09/08/2026</span><span class="name">Barney &amp; Friends vs <span class="dream-team">Dream Team</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
+    <nav class="sections" aria-label="Soccer pages">
+      <a href="timelines.html">
+        <span>
+          <span class="name">Player Timelines</span>
+          <span class="description">Pick a match and jump to a player’s appearances.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="highlights.html">
+        <span>
+          <span class="name">Highlights</span>
+          <span class="description">Watch goals and the passes that set them up.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </nav>
     <section class="channels" aria-labelledby="channels-heading">
       <h2 id="channels-heading">Videos</h2>
