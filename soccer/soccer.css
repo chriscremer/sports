@@ -11,7 +11,7 @@ h1 { margin: 0 0 36px; font-size: clamp(40px, 8vw, 64px); letter-spacing: -.05em
 h2 { margin: 0 0 16px; font-size: 20px; letter-spacing: -.02em; }
 a { color: #87c9ad; text-decoration: none; }
 a:hover { text-decoration: underline; }
-a:focus-visible, video:focus-visible { outline: 3px solid #87c9ad; outline-offset: 4px; }
+a:focus-visible { outline: 3px solid #87c9ad; outline-offset: 4px; }
 .back { display: inline-block; margin-bottom: 36px; }
 nav { display: grid; gap: 16px; }
 .sections { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
@@ -29,16 +29,36 @@ nav a:hover { text-decoration: none; background: #1c292c; border-color: #87c9ad;
 .arrow { color: #87c9ad; font-size: 25px; }
 .channels { margin-top: 48px; }
 .channels a { min-height: 84px; }
-video { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; background: #10171b; border-radius: 16px; }
-.details { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 22px; }
-.details h2 { font-size: 26px; margin: 0 0 8px; }
+.highlight { display: grid; grid-template-columns: min(34%, 224px) 1fr; align-items: center; gap: 24px; }
+.highlight + .highlight { margin-top: 28px; }
+.thumbnail { position: relative; overflow: hidden; border-radius: 10px; }
+.thumbnail:hover { outline: 2px solid #87c9ad; }
+.thumbnail img { display: block; width: 100%; height: auto; }
+.duration {
+  position: absolute; left: 7px; bottom: 7px;
+  display: flex; align-items: center; gap: 6px; padding: 3px 7px;
+  background: rgb(0 0 0 / 80%); color: white; border-radius: 5px;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.duration::before {
+  content: ""; border-block: 4px solid transparent; border-left: 7px solid currentColor;
+}
+.details h2 { font-size: 24px; margin: 0 0 6px; }
+.details h2 a { color: inherit; }
 .details p { margin: 0; color: #bec9cd; line-height: 1.5; }
-.details time { white-space: nowrap; }
+.details .match { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 15px; color: #a9b7bf; }
+.match time::after { content: "·"; margin-left: 12px; }
 @media (max-width: 560px) {
   main { padding: 32px 20px 56px; }
   h1, .back { margin-bottom: 28px; }
   nav a { min-height: 110px; padding: 24px; }
-  video { border-radius: 10px; }
+  .highlight { gap: 14px; align-items: start; }
+  .thumbnail { margin-top: 3px; border-radius: 7px; }
+  .duration { left: 4px; bottom: 4px; font-size: 11px; padding: 2px 5px; gap: 4px; }
+  .details h2 { font-size: 20px; margin-bottom: 4px; }
+  .details p, .details .match { font-size: 14px; }
+  .details .match { flex-direction: column; margin-top: 3px; }
+  .match time::after { content: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   nav a { transition: none; }
